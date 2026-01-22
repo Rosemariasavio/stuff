@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Calcifer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Reset & body */
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cormorant Garamond', serif; overflow:hidden; background:#000;}
+
+/* Scenes */
+.scene{position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity 1s ease; background-size:cover; background-position:center;}
+.scene.active{opacity:1; pointer-events:all;}
+
+/* Backgrounds */
+#scene1{background-image:url('img/cal_m.gif');}
+#scene2{background-image:url('img/cal1.png');}
+#scene3{background-image:url('img/cal_wait.gif');}
+#scene4{background-image:url('img/cal2.png');}
+#scene5{background-image:url('img/cal_mm.jpg');}
+
+/* Overlays */
+.overlay{position:absolute; inset:0;}
+.overlay.warm{background: radial-gradient(circle, rgba(255,140,60,0.15), rgba(0,0,0,0.7));}
+.overlay.glow{background: radial-gradient(circle, rgba(255,180,120,0.35), rgba(0,0,0,0.4));}
+.overlay.rage{background: radial-gradient(circle, rgba(255,80,40,0.45), rgba(0,0,0,0.85));}
+
+/* Content */
+.content{position:relative; z-index:2; color:#f5f5e8;}
+.left{position:absolute; top:30%; left:8%;}
+.bottom-left{position:absolute; bottom:12%; left:10%;}
+.center{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;}
+h1{font-family:'Cormorant Garamond', serif; font-size:3.2rem; letter-spacing:0.5px;}
+.fade-in{opacity:0; animation:fadeIn 2s forwards;}
+.fade-in-small{opacity:0; animation:fadeIn 1s forwards 0.5s;}
+.how-dare{font-size:3rem; animation:slam 0.6s ease;}
+
+/* Buttons */
+.ghost-btn{background:transparent; border:1.5px solid rgba(30,30,30,0.8); color:rgba(245,245,235,0.95); padding:12px 34px; border-radius:999px; cursor:pointer; transition:all 0.3s;}
+.ghost-btn:hover{background:rgba(255,180,120,0.15); border-color:rgba(255,180,120,0.9); box-shadow:0 0 12px rgba(255,140,60,0.6); transform:translateY(-1px);}
+.ghost-btn.subtle:hover{background:rgba(255,255,255,0.05);}
+
+/* Buttons container */
+.buttons{display:flex; gap:20px;}
+
+/* Animations */
+@keyframes fadeIn{to{opacity:1;}}
+@keyframes slam{0%{transform:scale(0.9);opacity:0;}100%{transform:scale(1);opacity:1;}}
+</style>
+</head>
+<body>
+
+<!-- Screen 1: Meadow -->
+<section class="scene active" id="scene1">
+  <div class="overlay"></div>
+  <div class="content left">
+    <h1>I’ve realised something (and I have to do you one better)</h1>
+    <button class="ghost-btn" onclick="startWaiting()">realised what</button>
+  </div>
+</section>
+
+<!-- Screen 2: Waiting Calcifer -->
+<section class="scene" id="scene2">
+  <div class="overlay warm"></div>
+  <div class="content center">
+    <h1 class="fade-in">I love you lots n lots<br>n i want you to be my valentine</h1>
+  </div>
+</section>
+
+<!-- Screen 3: Question Calcifer -->
+<section class="scene" id="scene3">
+  <div class="overlay warm"></div>
+  <div class="content bottom-left">
+    <h1 class="fade-in-small">sooooooooooooooooooo.....Will you?</h1>
+    <div class="buttons fade-in-small">
+      <button class="ghost-btn" onclick="nextScene(4)">yes</button>
+      <button class="ghost-btn subtle" onclick="nextScene(5)">no</button>
+    </div>
+  </div>
+</section>
+
+<!-- Screen 4: YES Calcifer -->
+<section class="scene" id="scene4">
+  <div class="overlay glow"></div>
+  <div class="content center">
+    <h1>hehe.<br>YAAAAAAAAAAAAYYYYYYYYYYYY<br>I LOVE YOU<br>MWAH MWAH</h1>
+  </div>
+</section>
+
+<!-- Screen 5: NO Calcifer -->
+<section class="scene" id="scene5">
+  <div class="overlay rage"></div>
+  <div class="content center">
+    <h1 class="how-dare">H-how could you..? How dare you break my heart like that</h1>
+  </div>
+</section>
+
+<script>
+function nextScene(num){
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+  document.getElementById('scene'+num).classList.add('active');
+}
+
+function startWaiting(){
+  nextScene(2); // waiting screen appears instantly
+  setTimeout(()=>nextScene(3),4000); // after 4s show question Calcifer
+}
+</script>
+</body>
+</html>
